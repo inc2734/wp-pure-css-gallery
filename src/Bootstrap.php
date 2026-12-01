@@ -32,6 +32,10 @@ class Bootstrap {
 	 *   @var orderby string rand|null
 	 */
 	public function _post_gallery( $output, $attr ) {
+		if ( is_feed() ) {
+			return $output;
+		}
+
 		$post = get_post();
 
 		if ( ! empty( $attr['ids'] ) ) {
@@ -84,20 +88,12 @@ class Bootstrap {
 			return '';
 		}
 
-		if ( is_feed() ) {
-			return $this->_render(
-				'feed',
-				[
-					'attachments' => $attachments,
-				]
-			);
-		}
-
 		return $this->_render(
 			'pure-css-gallery',
 			[
-				'attachments' => array_values( $attachments ),
-				'atts'        => $atts,
+				'attachments'        => array_values( $attachments ),
+				'atts'               => $atts,
+				'lightbox_id_prefix' => wp_unique_id( 'wp-pure-css-gallery-id-' ) . '-',
 			]
 		);
 	}

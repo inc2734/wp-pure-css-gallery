@@ -10,11 +10,12 @@
 	<?php $attachments_count = count( $attachments ); ?>
 	<?php for ( $i = 0; $i < $attachments_count; $i++ ) : ?>
 		<?php
-		$attachment = $attachments[ $i ];
+		$attachment  = $attachments[ $i ];
+		$lightbox_id = $lightbox_id_prefix . $attachment->ID;
 		?>
 		<div class="wp-pure-css-gallery__item">
 			<?php if ( ! empty( $atts['link'] ) && 'file' === $atts['link'] ) : ?>
-				<a class="wp-pure-css-gallery__thumbnail" href="#wp-pure-css-gallery-id-<?php echo esc_attr( esc_attr( $attachment->ID ) ); ?>" style="
+				<a class="wp-pure-css-gallery__thumbnail" href="#<?php echo esc_attr( $lightbox_id ); ?>" style="
 					background-image: url(<?php echo esc_url( wp_get_attachment_image_url( $attachment->ID, $atts['size'], false ) ); ?>);
 				"></a>
 			<?php elseif ( ! empty( $atts['link'] ) && 'none' === $atts['link'] ) : ?>
@@ -28,19 +29,19 @@
 			<?php endif; ?>
 
 			<?php if ( ! empty( $atts['link'] ) && 'file' === $atts['link'] ) : ?>
-				<div class="wp-pure-css-gallery-lightbox" id="wp-pure-css-gallery-id-<?php echo esc_attr( $attachment->ID ); ?>">
+				<div class="wp-pure-css-gallery-lightbox" id="<?php echo esc_attr( $lightbox_id ); ?>">
 					<a class="wp-pure-css-gallery-lightbox__close-btn" href="#_">
 						<?php echo wp_kses_post( apply_filters( 'inc2734_wp_pure_css_gallery_close_label', '&times;' ) ); ?>
 					</a>
 
 					<?php if ( isset( $attachments[ $i - 1 ] ) ) : ?>
-						<a class="wp-pure-css-gallery-lightbox__prev-btn" href="#wp-pure-css-gallery-id-<?php echo esc_attr( $attachments[ $i - 1 ]->ID ); ?>">
+						<a class="wp-pure-css-gallery-lightbox__prev-btn" href="#<?php echo esc_attr( $lightbox_id_prefix . $attachments[ $i - 1 ]->ID ); ?>">
 							<?php echo wp_kses_post( apply_filters( 'inc2734_wp_pure_css_gallery_prev_label', '&lt;' ) ); ?>
 						</a>
 					<?php endif; ?>
 
 					<?php if ( isset( $attachments[ $i + 1 ] ) ) : ?>
-						<a class="wp-pure-css-gallery-lightbox__next-btn" href="#wp-pure-css-gallery-id-<?php echo esc_attr( $attachments[ $i + 1 ]->ID ); ?>">
+						<a class="wp-pure-css-gallery-lightbox__next-btn" href="#<?php echo esc_attr( $lightbox_id_prefix . $attachments[ $i + 1 ]->ID ); ?>">
 							<?php echo wp_kses_post( apply_filters( 'inc2734_wp_pure_css_gallery_next_label', '&gt;' ) ); ?>
 						</a>
 					<?php endif; ?>
